@@ -4,7 +4,7 @@
 
 StrataWP ships a built-in deployment system driven by the `stratawp` CLI. You configure an environment once, then deploy with a single command. SSH deployments add a full post-deploy automation pass (cache flush, OPcache reset, backup cleanup, validation) while still connected to the server.
 
-This page is the practical, step-by-step guide. For deeper scenarios — passphrase-protected SSH keys, FSE database template sync, and plugin deploys — deep-link to the two canonical guides:
+This page is the practical, step-by-step guide. For deeper scenarios — passphrase-protected SSH keys, FSE database template sync, plugin deploys and every bake option — deep-link to the two canonical guides:
 
 - [Getting Started with Deployment](https://github.com/JonImmsWordpressDev/strataWP/blob/main/docs/deployment/getting-started.md)
 - [Advanced Deployment Guide](https://github.com/JonImmsWordpressDev/strataWP/blob/main/docs/deployment/ADVANCED-DEPLOYMENT.md)
@@ -201,6 +201,7 @@ StrataWP will:
 | `--no-backup` | Skip the pre-deploy snapshot. |
 | `--no-build` | Deploy without building first. |
 | `--verbose` | Show detailed debug output. |
+| `--clear-baked` | After a successful deploy, clear the Site Editor copies `stratawp bake` queued, without asking. See [Bake Site Editor edits into the theme](#bake-site-editor-edits-into-the-theme). |
 
 ```bash
 # Preview changes
@@ -350,11 +351,50 @@ Full snapshot, restore, and database-sync workflows are covered in [Environment 
 
 ---
 
+## Bake Site Editor edits into the theme
+
+When someone saves a template, a template part or the site's styles in the Site Editor, WordPress stores a copy in the database, and that copy **overrides the theme file**. Two things follow: a client's edits on production never reach git, and a fix you deploy to `templates/single.html` stays invisible while a Site Editor copy of `single` exists.
+
+`stratawp bake` handles both. Run it from the theme directory:
+
+```bash
+# 1. See what differs between the site and the theme. Read-only.
+stratawp bake:plan production
+
+# 2. Preview, then write the edits you want to keep into templates/, parts/ and theme.json.
+#    bake never writes to the site.
+stratawp bake production --dry-run
+stratawp bake production
+
+# 3. Review and commit.
+git diff
+git add templates/ parts/ theme.json .stratawp-bake.json
+git commit -m "Bake Site Editor edits"
+
+# 4. Remove the database copies so the theme files take effect.
+stratawp bake:clear production --dry-run
+stratawp bake:clear production      # or: stratawp deploy production --clear-baked
+
+# 5. Commit the updated manifest and confirm "Drift: 0".
+git add .stratawp-bake.json && git commit -m "Record cleared Site Editor copies"
+stratawp bake:plan production
+```
+
+- **Reading the plan.** Each line names a file, why it differs and what bake proposes: **bake** writes the Site Editor copy into the file, **clear** keeps the file and queues the database copy for removal, **CONFLICT** means both sides changed and you choose.
+- **Check suggestions before accepting them.** The first time bake sees an item, it suggests whichever is newer: the Site Editor save or the file's last commit. An old accidental Site Editor save can be newer than a design file nobody needed to touch, and baking it would replace that design.
+- **`bake:clear` or deploy?** Use `bake:clear` when the server already has your theme files. Use `deploy --clear-baked` when bake wrote new or changed files, so they are uploaded before the copies go.
+- **Undo.** Cleared templates and parts go to the trash; restore one with `wp eval 'wp_untrash_post( <id> ); wp_publish_post( <id> );'` (the clear prints each ID). A Global Styles reset can be undone from the Site Editor's Styles revisions.
+- **Global Styles** are baked into `theme.json`, which must already exist with `"version": 3`, and the fonts they use are copied into `assets/fonts/`. Limit a run with `--only templates,parts,styles`.
+
+Every option, safeguard and skip rule is in the [deployment guide](https://github.com/JonImmsWordpressDev/strataWP/blob/main/docs/deployment/getting-started.md#bake-site-editor-edits-into-the-theme).
+
+---
+
 ## FSE templates and plugins (deep links)
 
 Two things the standard file deploy does **not** cover:
 
-- **FSE Site Editor templates** are stored in the database (`wp_posts`, `post_type = 'wp_template'`), not in files. Use `stratawp sync:templates` to deploy Site Editor customizations:
+- **FSE Site Editor templates** are stored in the database (`wp_posts`, `post_type = 'wp_template'`), not in files. Use `stratawp sync:templates` to copy Site Editor customizations from one database to another (to bring them into your theme files instead, use [bake](#bake-site-editor-edits-into-the-theme)):
 
   ```bash
   pnpm stratawp sync:templates production --all
@@ -381,7 +421,7 @@ A complete local-to-production pass (theme → plugins → templates) is documen
 | Permission denied | Verify the user has write permissions and the remote path exists. |
 | Files not deploying / "0 files deployed" | Manifest is out of sync — run with `--fresh`, or delete `~/.stratawp/deployments/production.json`. Also check `.deployignore` and that `dist/` is built. |
 | `Encrypted private OpenSSH key detected, but no passphrase given` | Add a `passphrase` field to the config (use `${STRATAWP_SSH_PASSPHRASE}`), or load the key with `ssh-agent`. |
-| Production looks different from local | Site Editor template changes live in the database — sync them with `stratawp sync:templates`. |
+| Production looks different from local, or ignores a template you deployed | A Site Editor copy in the database overrides the theme file. Run `stratawp bake:plan production` to find it, then [bake](#bake-site-editor-edits-into-the-theme). |
 
 > **Note:** The full troubleshooting list, including Site Editor "Invalid content" and "Block recovery" issues, is in the [advanced guide](https://github.com/JonImmsWordpressDev/strataWP/blob/main/docs/deployment/ADVANCED-DEPLOYMENT.md#troubleshooting).
 

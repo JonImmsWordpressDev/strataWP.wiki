@@ -2,7 +2,7 @@
 
 The complete command reference for the `stratawp` CLI and the `create-stratawp` scaffolder, grouped by area.
 
-StrataWP ships two binaries from the `@stratawp/cli` package (currently `v2.0.0`): `create-stratawp` (also published as the standalone `create-stratawp` package, currently `v0.5.2`) bootstraps a new theme, and `stratawp` manages it day to day — scaffolding, dev/build, design systems, deployment, sync, rollback, icons, and updates.
+StrataWP ships two binaries from the `@stratawp/cli` package: `create-stratawp` (also published as the standalone `create-stratawp` package) bootstraps a new theme, and `stratawp` manages it day to day — scaffolding, dev/build, design systems, deployment, bake, sync, rollback, icons, and updates.
 
 > **Note**
 > This page is the curated, grouped reference. For the full one-page command list, see the canonical [CHEAT_SHEET.md](https://github.com/JonImmsWordpressDev/strataWP/blob/main/CHEAT_SHEET.md) in the repo. New to the CLI? Start with [Installation & Quick Start](Installation-and-Quick-Start).
@@ -154,7 +154,7 @@ Deploy a built theme to a configured environment over FTP, SFTP, SSH, or Git.
 | Command | What it does | Common flags |
 | --- | --- | --- |
 | `stratawp deploy:setup` | Interactive configuration of deployment environments. | — |
-| `stratawp deploy <environment>` | Deploys the theme to the named environment. | `--no-build`, `--dry-run`, `--force`, `--fresh`, `--no-backup`, `--verbose` |
+| `stratawp deploy <environment>` | Deploys the theme to the named environment. | `--no-build`, `--dry-run`, `--force`, `--fresh`, `--no-backup`, `--clear-baked`, `--verbose` |
 | `stratawp deploy:test <environment>` | Tests the connection to an environment. | — |
 | `stratawp deploy:list` | Lists configured deployment environments. | — |
 
@@ -167,6 +167,7 @@ Deploy a built theme to a configured environment over FTP, SFTP, SSH, or Git.
 | `--force` | Deploy without the confirmation prompt. |
 | `--fresh` | Ignore the manifest and upload all files (full deploy). |
 | `--no-backup` | Skip creating a pre-deploy backup snapshot. |
+| `--clear-baked` | After a successful deploy, clear the Site Editor copies `stratawp bake` queued, without asking. |
 | `--verbose` | Show detailed debug output. |
 
 **Example**
@@ -193,6 +194,40 @@ Sync Full Site Editing templates between local and remote databases via WP-CLI o
 ```bash
 stratawp sync:templates production --all --dry-run
 ```
+
+---
+
+## Bake
+
+Bring Site Editor edits (templates, parts, Global Styles and the fonts they use) from a site's database into the theme files, then clear the database copies so the files take effect. Run from the theme directory. The environment is a deploy environment: `ssh`, or `type: "local"` with a `wpCli` command.
+
+| Command | What it does | Common flags |
+| --- | --- | --- |
+| `stratawp bake:plan <environment>` | Read-only report of where the site's Site Editor copies differ from the theme files. | `--only templates,parts,styles`, `--json`, `--theme <slug>` |
+| `stratawp bake <environment>` | Writes the edits you choose into `templates/`, `parts/` and `theme.json` (plus `assets/fonts/`), and queues database copies for clearing in `.stratawp-bake.json`. Never writes to the site. | `--only`, `--dry-run`, `--yes-to-safe`, `--accept-suggested`, `--force`, `--theme <slug>` |
+| `stratawp bake:clear <environment>` | Moves the queued template and part copies to the trash and resets Global Styles. Asks first. | `--yes`, `--dry-run`, `--verbose`, `--theme <slug>` |
+
+**Bake flags**
+
+| Flag | Effect |
+| --- | --- |
+| `--dry-run` | Show what would be written, registered and queued (or cleared), and change nothing. |
+| `--yes-to-safe` | Apply items where only one side changed since the last bake, without asking. |
+| `--accept-suggested` | Accept first-contact suggestions without asking. Check the plan first. |
+| `--force` | Write even when a target file has uncommitted git changes. |
+| `--yes` | `bake:clear` only: confirm without a terminal. |
+| `--verbose` | `bake:clear` only: also print a one-line JSON backup of the old Global Styles record. |
+
+Without a terminal, conflicts and any item its flag doesn't cover are left unresolved and `bake` exits 1. `stratawp deploy <environment> --clear-baked` runs the same clear after a successful deploy.
+
+**Example**
+
+```bash
+stratawp bake:plan production
+stratawp bake production --dry-run
+```
+
+See [Deployment](Deployment#bake-site-editor-edits-into-the-theme) for the walkthrough.
 
 ---
 
@@ -270,7 +305,7 @@ stratawp update --check
 
 - [Installation & Quick Start](Installation-and-Quick-Start) — first-run setup
 - [Blocks, Patterns & Design Systems](Blocks-Patterns-and-Design-Systems) — what the generators produce
-- [Deployment](Deployment) and [Environment Sync & Rollback](Environment-Sync-and-Rollback) — operations workflows
+- [Deployment](Deployment) and [Environment Sync & Rollback](Environment-Sync-and-Rollback) — operations workflows, including bake
 - [Testing & Quality](Testing-and-Quality) — the working test tooling
 - [FAQ & Troubleshooting](FAQ-and-Troubleshooting) — when a command isn't found
 - Full command list: [CHEAT_SHEET.md](https://github.com/JonImmsWordpressDev/strataWP/blob/main/CHEAT_SHEET.md)

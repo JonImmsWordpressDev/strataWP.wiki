@@ -7,6 +7,7 @@ StrataWP includes built-in tooling (powered by the [`@stratawp/sync`](https://gi
 | Task | What it moves | Direction | Key commands |
 | --- | --- | --- | --- |
 | **FSE template sync** | Site Editor templates stored in the database | local ↔ remote | `sync:templates`, `sync:templates:list` |
+| **Bake** | Site Editor edits into theme files | database → files | `bake:plan`, `bake`, `bake:clear` (see [Deployment](Deployment#bake-site-editor-edits-into-the-theme)) |
 | **Database sync** | MySQL tables (posts, options, etc.) | pull or push | `sync:db:pull`, `sync:db:push` |
 | **Rollback / snapshots** | Theme files + database dumps | restore from history | `rollback:list`, `rollback:diff`, `rollback:mark-stable` |
 

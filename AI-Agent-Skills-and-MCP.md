@@ -254,18 +254,18 @@ The skills are pre-tuned to StrataWP's stack:
 
 ## Part 2 — The `@stratawp/mcp` Server
 
-`@stratawp/mcp` is a [Model Context Protocol](https://modelcontextprotocol.io/) server that exposes StrataWP's framework capabilities to AI agents. Where skills teach an assistant *how* to work, the MCP server lets an agent *act* — scaffolding blocks, components, templates, and parts directly, and reading your theme's live component catalog.
+`@stratawp/mcp` is a [Model Context Protocol](https://modelcontextprotocol.io/) server that exposes StrataWP's framework capabilities to AI agents. Where skills teach an assistant *how* to work, the MCP server lets an agent *act* — scaffolding blocks, components, templates, and parts directly, reading your theme's live component catalog, and running read-only checks (theme review, screenshots, bake plan).
 
 | | |
 | --- | --- |
 | **Package** | `@stratawp/mcp` |
-| **Version** | `0.1.0` |
+| **Version** | `0.1.10` |
 | **Binary** | `stratawp-mcp` |
 | **Transport** | stdio (JSON-RPC over stdin/stdout) |
 | **Built on** | `@modelcontextprotocol/sdk`, with `zod` schemas |
 | **Wraps** | `@stratawp/cli` generators (tools) and `@stratawp/explorer` discovery (resources) |
 
-The server announces itself to MCP clients as name `@stratawp/mcp`, version `0.1.0`.
+The server announces itself to MCP clients as name `@stratawp/mcp`.
 
 ### What the server exposes
 
@@ -278,7 +278,7 @@ Each tool wraps a pure `@stratawp/cli/generators` core. The generator produces i
 | `scaffold_block` | A dynamic Gutenberg block (`block.json`, `edit.tsx`, `render.php`, `style.css`) | `src/blocks/<slug>` |
 | `scaffold_component` | A PHP component class implementing `ComponentInterface` | `inc/Components/<Name>.php` |
 | `scaffold_template` | A Full Site Editing block template | `templates/<slug>.html` |
-| `scaffold_part` | A reusable FSE template part | `parts/<slug>.(html\|php)` |
+| `scaffold_part` | A reusable FSE template part in native blocks, registered in `theme.json` | `parts/<slug>.html` |
 
 > **Note**
 > All StrataWP blocks are dynamic — they render on the front end via a server-side `render.php` callback. There is no static/`save.js` variant.
@@ -292,10 +292,21 @@ Each tool returns both machine-readable `structuredContent` (the `written` file 
 | `scaffold_block` | `targetDir`, `name`, `namespace` | `category` (default `common`), `styleFramework` (`none` \| `tailwind` \| `unocss`, default `none`) |
 | `scaffold_component` | `targetDir`, `name`, `type` (`service` \| `feature` \| `integration` \| `custom`), `namespace` | — |
 | `scaffold_template` | `targetDir`, `name`, `type` (`page` \| `single` \| `archive` \| `404` \| `home` \| `search` \| `custom`), `themeSlug` | `description` |
-| `scaffold_part` | `targetDir`, `name`, `type` (`header` \| `footer` \| `sidebar` \| `content` \| `custom`), `markup` (`html` \| `php`) | `themeSlug` |
+| `scaffold_part` | `targetDir`, `name`, `type` (`header` \| `footer` \| `sidebar` \| `content` \| `custom`) | — |
 
 > **Note**
 > `targetDir` is the absolute path to the theme directory to write files into. The server's tool layer is the only place that touches the filesystem (`mkdir -p`, then `writeFile`).
+
+#### Tools — read-only checks
+
+These tools read a theme or a site and write nothing.
+
+| Tool | What it does | Inputs |
+| --- | --- | --- |
+| `review_theme` | Runs the theme review and returns findings with rule IDs, files and lines. | `themeDir`; optional `type`, `strict` |
+| `detect_theme_type` | Says whether a theme is block, classic or hybrid, and whether that was detected or set. | `themeDir` |
+| `capture_screenshots` | Captures viewport screenshots of a running site. | `baseUrl`; optional `routes`, `widths` |
+| `bake_plan` | Reports where a **local** site's Site Editor copies differ from the theme files, like `stratawp bake:plan --json`. It never opens an SSH session; for remote sites, run `stratawp bake:plan <env>` yourself. | `themeDir`, `environment` (a `type: "local"` environment); optional `only` |
 
 #### Resources — your theme's live component catalog
 

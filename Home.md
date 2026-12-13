@@ -25,6 +25,7 @@ StrataWP is a next-generation WordPress theme framework that brings modern devel
 | **Production Deployment** | SFTP/FTP/SSH deployment with change detection |
 | **Post-Deploy Automation** | Cache flush, OPcache reset, backup cleanup, validation |
 | **FSE Template Sync** | Sync Site Editor templates via WP-CLI over SSH |
+| **Bake** | Bring Site Editor edits into the theme files, then clear the database copies |
 | **Environment Sync** | Database sync between local and production |
 | **Rollback Support** | Automatic snapshots before every deployment |
 
