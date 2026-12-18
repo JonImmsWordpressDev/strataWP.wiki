@@ -1,2 +1,1 @@
-_StrataWP v2.0.0 · GPL-3.0-or-later · Built by Jon Imms_
-[Repository](https://github.com/JonImmsWordpressDev/strataWP) · [README](https://github.com/JonImmsWordpressDev/strataWP/blob/main/README.md)
+StrataWP 3.0.1 · GPL-3.0-or-later · [Repository](https://github.com/JonImmsWordpressDev/strataWP) · [Report a problem](https://github.com/JonImmsWordpressDev/strataWP/issues)

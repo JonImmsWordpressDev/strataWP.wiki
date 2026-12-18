@@ -1,30 +1,26 @@
-## [Home](Home)
+**[Home](Home)**
 
 **Start here**
 
-- [Installation & Quick Start](Installation-and-Quick-Start)
-- [Core Concepts](Core-Concepts)
-- [Project Structure](Project-Structure)
+- [Getting Started](Getting-Started)
+- [Developing](Developing)
+- [Testing and Quality](Testing-and-Quality)
 
-**Building themes**
+**Ship it**
+
+- [Building and Deploying](Building-and-Deploying)
+- [Site Editor and Bake](Site-Editor-and-Bake)
+- [Database Sync](Database-Sync)
+
+**Reference**
 
 - [CLI Reference](CLI-Reference)
-- [Blocks, Patterns & Design Systems](Blocks-Patterns-and-Design-Systems)
-- [Example Themes](Example-Themes)
-- [Headless WordPress](Headless-WordPress)
+- [Packages](Packages)
+- [Troubleshooting](Troubleshooting)
+- [Upgrading from 2.x](Upgrading-from-2.x)
 
-**Shipping**
+**More**
 
-- [Testing & Quality](Testing-and-Quality)
-- [Deployment](Deployment)
-- [Environment Sync & Rollback](Environment-Sync-and-Rollback)
-
-**Extending & contributing**
-
-- [Architecture & Packages](Architecture-and-Packages)
-- [AI, Agent Skills & MCP](AI-Agent-Skills-and-MCP)
-- [Contributing & Releases](Contributing-and-Releases)
-
-**Help**
-
-- [FAQ & Troubleshooting](FAQ-and-Troubleshooting)
+- [Headless](Headless)
+- [AI-Assisted Development](AI-Assisted-Development)
+- [Contributing](Contributing)

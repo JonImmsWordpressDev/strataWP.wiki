@@ -1,81 +1,54 @@
-# Home
+# StrataWP
 
-> StrataWP is a modern, TypeScript-first WordPress theme framework — CLI scaffolding, a Vite dev server, opt-in PHP components, and a production deploy pipeline for Full Site Editing block themes.
+StrataWP is a framework for building WordPress **block themes**. A block theme is a theme made of blocks, templates and a `theme.json` file, which people can edit in the WordPress Site Editor.
 
-StrataWP is a next-generation WordPress theme framework that brings modern development practices to block-theme development. Built from the ground up with TypeScript, Vite, and current tooling, it pairs a fast hot-reloading dev server with CLI scaffolding, a component-based PHP core, design-system integration, comprehensive testing, and a one-command deployment pipeline — so building, testing, and shipping WordPress themes is fast, type-safe, and enjoyable.
+With StrataWP you:
 
-> **Note**
-> Current version: **v2.0.0** (GPL-3.0-or-later). See the [Changelog](https://github.com/JonImmsWordpressDev/strataWP/blob/main/CHANGELOG.md) for the full release history.
+- create a working theme with one command;
+- write custom blocks in TypeScript, with live reload while you work;
+- check the theme against the WordPress.org guidelines;
+- build a production zip, or deploy straight to a server.
 
-## Feature highlights
+These docs are for StrataWP **3.0.1**.
 
-| Feature | What it gives you |
-| --- | --- |
-| **TypeScript-First** | Full type safety across PHP and JavaScript |
-| **Vite-Powered** | Fast HMR and sub-second rebuilds |
-| **Block Theme (FSE)** | Full Site Editing support out of the box |
-| **Block Auto-Registration** | Discovers and registers Gutenberg blocks automatically |
-| **PHP Hot Reload** | See PHP template changes without a page refresh |
-| **Three Example Themes** | Basic, Advanced, and Store starters to build from |
-| **CLI Scaffolding** | Generate templates, parts, components, and blocks |
-| **Design Systems** | Tailwind CSS or UnoCSS with WordPress preset mappings |
-| **Comprehensive Testing** | Vitest unit tests and Playwright E2E |
-| **Component Explorer** | Interactive, Storybook-style component browser |
-| **Headless WordPress** | REST API client, React hooks, Next.js integration |
-| **Production Deployment** | SFTP/FTP/SSH deployment with change detection |
-| **Post-Deploy Automation** | Cache flush, OPcache reset, backup cleanup, validation |
-| **FSE Template Sync** | Sync Site Editor templates via WP-CLI over SSH |
-| **Bake** | Bring Site Editor edits into the theme files, then clear the database copies |
-| **Environment Sync** | Database sync between local and production |
-| **Rollback Support** | Automatic snapshots before every deployment |
+## Where to start
 
-## 30-second quick start
+**New to StrataWP?** Read these in order:
 
-> **Prerequisites:** Node.js 18+, pnpm (or npm), PHP 8.1+, WordPress 6.7+, and a local WordPress environment (Local by Flywheel, MAMP, Docker, etc.). Run the command **outside** your WordPress directory (e.g. in `~/Projects`) — the CLI symlinks the theme into WordPress for you.
+1. [Getting Started](Getting-Started): install the tools, create a theme and see it in WordPress.
+2. [Developing](Developing): make blocks, patterns, template parts and templates.
+3. [Testing and Quality](Testing-and-Quality): check your theme before you ship it.
+4. [Building and Deploying](Building-and-Deploying): get the theme onto a live site.
 
-```bash
-npx create-stratawp my-theme
-cd my-theme
-pnpm dev
-```
+**Coming from StrataWP 2.x?** Start with [Upgrading from 2.x](Upgrading-from-2.x).
 
-The CLI guides you through setup (name, template, CSS framework), auto-detects your WordPress installation, links the theme for you, and starts the hot-reload dev server at `http://localhost:3000`. Then open your WordPress site and activate the theme.
+**Stuck?** See [Troubleshooting](Troubleshooting), or run `pnpm stratawp doctor` in your theme folder.
 
-> **Tip**
-> New here? Walk through the full tutorial on [Installation & Quick Start](Installation-and-Quick-Start).
+## All pages
 
-## Documentation hub
+| Page                                               | What it covers                                                                        |
+| -------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| [Getting Started](Getting-Started)                 | Requirements, creating a theme, linking it to WordPress, folder tour                  |
+| [Developing](Developing)                           | Dev server, styles, blocks, patterns, parts, templates, design tokens, PHP components |
+| [Testing and Quality](Testing-and-Quality)         | Unit tests, theme review, Stylelint, browser tests, `doctor`                          |
+| [Site Editor and Bake](Site-Editor-and-Bake)       | Bring Site Editor changes back into your theme files                                  |
+| [Building and Deploying](Building-and-Deploying)   | Production builds, zips, `stratawp deploy`, rollback, theme updates                   |
+| [Database Sync](Database-Sync)                     | Copy a database between your computer and a server                                    |
+| [Upgrading from 2.x](Upgrading-from-2.x)           | Move a 2.x theme to 3.0, step by step                                                 |
+| [CLI Reference](CLI-Reference)                     | Every `stratawp` command and its flags                                                |
+| [Troubleshooting](Troubleshooting)                 | Common problems and how to fix them                                                   |
+| [Packages](Packages)                               | What each StrataWP package does, and current versions                                 |
+| [Headless](Headless)                               | Use WordPress as the CMS behind a Next.js site                                        |
+| [AI-Assisted Development](AI-Assisted-Development) | Working with AI coding agents in a StrataWP theme                                     |
+| [Contributing](Contributing)                       | Work on StrataWP itself                                                               |
 
-Every wiki page, grouped by what you're trying to do.
+## Words used in these docs
 
-### Get started
-
-- [Installation & Quick Start](Installation-and-Quick-Start) — install prerequisites and scaffold your first theme
-- [Core Concepts](Core-Concepts) — the mental model: components, blocks, and the dev loop
-- [Project Structure](Project-Structure) — what lives where in a StrataWP theme and monorepo
-
-### Build
-
-- [CLI Reference](CLI-Reference) — every `stratawp` and `create-stratawp` command and flag
-- [Blocks, Patterns & Design Systems](Blocks-Patterns-and-Design-Systems) — author blocks, patterns, and design systems (Tailwind/UnoCSS)
-- [Example Themes](Example-Themes) — the Basic, Advanced, and Store starter themes
-- [Headless WordPress](Headless-WordPress) — REST API client, React hooks, and Next.js front-ends
-
-### Ship & maintain
-
-- [Testing & Quality](Testing-and-Quality) — Vitest unit tests, Playwright E2E, and custom matchers
-- [Deployment](Deployment) — SFTP/FTP/SSH deployment with change detection and post-deploy automation
-- [Environment Sync & Rollback](Environment-Sync-and-Rollback) — database sync, snapshots, and rollback
-
-### Go deeper
-
-- [Architecture & Packages](Architecture-and-Packages) — the monorepo, published packages, and how they fit together
-- [AI, Agent Skills & MCP](AI-Agent-Skills-and-MCP) — bundled WordPress agent skills and the `@stratawp/mcp` server
-- [Contributing & Releases](Contributing-and-Releases) — contribute code, run the monorepo, and cut releases
-- [FAQ & Troubleshooting](FAQ-and-Troubleshooting) — common issues and fixes
-
-## Where to next
-
-New here? Start with **[Installation & Quick Start](Installation-and-Quick-Start)** — it takes you from an empty folder to a running, hot-reloading theme step by step.
-
-Want to see what changed in the latest release? Read the [Changelog](https://github.com/JonImmsWordpressDev/strataWP/blob/main/CHANGELOG.md), and check the [ROADMAP](https://github.com/JonImmsWordpressDev/strataWP/blob/main/ROADMAP.md) for what's coming.
+- **Block theme:** a WordPress theme built from blocks, HTML templates and `theme.json`. It works with the Site Editor. StrataWP only makes block themes.
+- **Site Editor:** the WordPress screen (**Appearance → Editor**) where people edit templates, template parts and styles.
+- **Template:** a whole-page layout, such as the single post page. Stored in `templates/*.html`.
+- **Template part:** a reusable piece of a template, such as the header. Stored in `parts/*.html`.
+- **Pattern:** a ready-made group of blocks that editors can insert. Stored in `patterns/*.php`.
+- **`theme.json`:** the file that sets the theme's colours, fonts, spacing and editor options.
+- **Dev server:** a local program (Vite) that rebuilds your code and reloads the browser when you save.
+- **CLI:** the `stratawp` command you run in a terminal.
