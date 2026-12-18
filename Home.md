@@ -9,7 +9,7 @@ With StrataWP you:
 - check the theme against the WordPress.org guidelines;
 - build a production zip, or deploy straight to a server.
 
-These docs are for StrataWP **3.0.2**.
+These docs are for StrataWP **3.0.3**.
 
 ## Where to start
 

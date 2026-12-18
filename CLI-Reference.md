@@ -1,6 +1,6 @@
 # CLI Reference
 
-Every `stratawp` command in `@stratawp/cli` 3.0.2, with its flags.
+Every `stratawp` command in `@stratawp/cli` 3.0.3, with its flags.
 
 Run commands from your theme folder, through pnpm:
 

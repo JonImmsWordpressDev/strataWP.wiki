@@ -6,10 +6,10 @@ StrataWP is made of several packages. A new theme installs the ones it needs, so
 
 | Package                                                                                  | Version | What it does                                                                                                                                                                    |
 | ---------------------------------------------------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`create-stratawp`](https://www.npmjs.com/package/create-stratawp)                       | 3.0.2   | Creates a theme. Run with `npx`, never installed.                                                                                                                               |
-| [`@stratawp/cli`](https://www.npmjs.com/package/@stratawp/cli)                           | 3.0.2   | The `stratawp` command. A dev dependency of each theme, pinned to the version that made it.                                                                                     |
+| [`create-stratawp`](https://www.npmjs.com/package/create-stratawp)                       | 3.0.3   | Creates a theme. Run with `npx`, never installed.                                                                                                                               |
+| [`@stratawp/cli`](https://www.npmjs.com/package/@stratawp/cli)                           | 3.0.3   | The `stratawp` command. A dev dependency of each theme, pinned to the version that made it.                                                                                     |
 | [`@stratawp/vite-plugin`](https://www.npmjs.com/package/@stratawp/vite-plugin)           | 0.7.1   | Connects Vite to WordPress: builds blocks, writes `dist/hot` for the dev server, reloads on PHP changes, generates `theme.json` from design tokens, makes AVIF and WebP images. |
-| [`stratawp/core`](https://packagist.org/packages/stratawp/core) (Composer)               | 3.0.2   | The PHP framework: the `Theme` class and its components.                                                                                                                        |
+| [`stratawp/core`](https://packagist.org/packages/stratawp/core) (Composer)               | 3.0.3   | The PHP framework: the `Theme` class and its components.                                                                                                                        |
 | [`@stratawp/theme-review`](https://www.npmjs.com/package/@stratawp/theme-review)         | 1.0.0   | The `pnpm review` checks.                                                                                                                                                       |
 | [`@stratawp/testing`](https://www.npmjs.com/package/@stratawp/testing)                   | 0.6.0   | Vitest and Playwright helpers, screenshots and visual compare.                                                                                                                  |
 | [`@stratawp/stylelint-config`](https://www.npmjs.com/package/@stratawp/stylelint-config) | 0.1.0   | The Stylelint rules behind `pnpm lint:css`.                                                                                                                                     |
@@ -23,7 +23,7 @@ StrataWP is made of several packages. A new theme installs the ones it needs, so
 | [`@stratawp/explorer`](https://www.npmjs.com/package/@stratawp/explorer) | 0.8.0   | Browse a theme's blocks, patterns, templates and parts                                                 | `pnpm add -D @stratawp/explorer`, then `pnpm stratawp explorer` |
 | [`@stratawp/headless`](https://www.npmjs.com/package/@stratawp/headless) | 0.10.0  | REST client, React hooks and Next.js helpers                                                           | See [Headless](Headless)                                        |
 | [`@stratawp/sync`](https://www.npmjs.com/package/@stratawp/sync)         | 1.0.1   | Database sync and deploy snapshots. The CLI uses it; you only install it to use it from your own code. | `pnpm add @stratawp/sync`                                       |
-| [`@stratawp/mcp`](https://www.npmjs.com/package/@stratawp/mcp)           | 1.0.2   | An MCP server for AI agents. See [AI-Assisted Development](AI-Assisted-Development).                   | Configure in your AI tool                                       |
+| [`@stratawp/mcp`](https://www.npmjs.com/package/@stratawp/mcp)           | 1.0.3   | An MCP server for AI agents. See [AI-Assisted Development](AI-Assisted-Development).                   | Configure in your AI tool                                       |
 
 Versions are the latest at the time of writing. To see what your theme has and what is newer:
 
@@ -36,7 +36,7 @@ You should see a table like:
 ```
 Package                     Current  Latest  Status
 ---------------------------------------------------------------
-@stratawp/cli               3.0.2    3.0.2   Up to date
+@stratawp/cli               3.0.3    3.0.3   Up to date
 @stratawp/vite-plugin       0.7.1    0.7.1   Up to date
 ```
 
