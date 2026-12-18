@@ -27,17 +27,6 @@ pnpm install
 pnpm stratawp --help
 ```
 
-### Headless setup fails with `ENOENT … -frontend/package.json`
-
-In `create-stratawp` 3.0.1, choosing **Headless** fails when the installer runs through `npx`:
-
-```
-✖ Failed to create theme
-[Error: ENOENT: no such file or directory, open '…/my-theme-frontend/package.json']
-```
-
-The standard site type is not affected. Until a fix is released, see [Headless](Headless) for the workaround.
-
 ## WordPress and the dev server
 
 ### The theme is not in Appearance → Themes
@@ -75,9 +64,8 @@ Your `vite.config.ts` still has `cors: true` from StrataWP 2.x. Remove it. See [
 
 ### Warnings you can ignore
 
-These appear in a new theme and do no harm:
+This appears in a new theme and does no harm:
 
-- `Failed to resolve dependency: @wordpress/data, present in client 'optimizeDeps.include'` when `pnpm dev` starts.
 - `(!) The public directory feature may not work correctly. outDir … and publicDir … are not separate folders.` when you build a second time.
 
 ### The site shows a fatal error about `ConditionalStyles`
@@ -130,11 +118,13 @@ pnpm exec playwright install chromium
 
 ### `doctor` warns about deploy config permissions or plain-text secrets
 
-Make the file readable by you only:
+Make the config file readable by you only. In the theme folder:
 
 ```bash
-chmod 600 ~/.stratawp/deploy-config.json
+chmod 600 .stratawp-deploy.json
 ```
+
+(An older setup may still use the global `~/.stratawp/deploy-config.json`; run the same command on that file.)
 
 Move passwords into `.env` and reference them as `${NAME}`. See [Building and Deploying](Building-and-Deploying#step-1-set-up-an-environment).
 

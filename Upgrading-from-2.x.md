@@ -1,6 +1,6 @@
 # Upgrading from 2.x
 
-This page moves a theme made with StrataWP 2.x to 3.0.1. Most themes take under an hour.
+This page moves a theme made with StrataWP 2.x to 3.0.2. Most themes take under an hour.
 
 Work on a branch, and commit after each step so you can see what changed.
 
@@ -58,8 +58,8 @@ onlyBuiltDependencies:
 ## Step 3. Update the packages
 
 ```bash
-pnpm add -D --save-exact @stratawp/cli@3.0.1
-pnpm add -D @stratawp/vite-plugin@^0.7.0 @stratawp/testing@^0.6.0 @stratawp/theme-review@^1.0.0 vite@^7.3.0 @vitejs/plugin-react@^4.7.0 vitest@^3.2.6
+pnpm add -D --save-exact @stratawp/cli@3.0.2
+pnpm add -D @stratawp/vite-plugin@^0.7.1 @stratawp/testing@^0.6.0 @stratawp/theme-review@^1.0.0 vite@^7.3.0 @vitejs/plugin-react@^4.7.0 vitest@^3.2.6
 ```
 
 - The CLI is now pinned in each theme, so run it as `pnpm stratawp`. You can remove a global install with `npm uninstall -g @stratawp/cli`.
@@ -72,7 +72,7 @@ Check it worked:
 pnpm stratawp --version
 ```
 
-You should see `3.0.1`.
+You should see `3.0.2`.
 
 ## Step 4. Update StrataWP core
 
@@ -93,7 +93,7 @@ Keep one `require` block only. Some 2.x templates had two.
 composer update stratawp/core
 ```
 
-You should see `Installing stratawp/core (v3.0.1)`. Without Composer, copy `vendor/stratawp/core/` from a theme made with `npx create-stratawp@3.0.1`.
+You should see `Installing stratawp/core (v3.0.2)`. Without Composer, copy `vendor/stratawp/core/` from a theme made with `npx create-stratawp@3.0.2`.
 
 **4c. Update the autoloader lines in `functions.php`.** Replace the old `require_once __DIR__ . '/vendor/autoload.php';` line with this block. Change `MyTheme\\` to the namespace your `inc/` classes use (look at the `autoload` section of `composer.json`):
 
@@ -198,4 +198,4 @@ The `Updates` component now needs a `<zip>.sha256` file next to the zip in each 
 
 ## Optional: add unit tests
 
-New basic themes have a `test` script. To add it to an older theme, copy `vitest.config.ts` and `__tests__/` from a theme made with `npx create-stratawp@3.0.1`, then add `"test": "vitest run"` to the `scripts` in `package.json`. Add `happy-dom` too: `pnpm add -D happy-dom`.
+New basic themes have a `test` script. To add it to an older theme, copy `vitest.config.ts` and `__tests__/` from a theme made with `npx create-stratawp@3.0.2`, then add `"test": "vitest run"` to the `scripts` in `package.json`. Add `happy-dom` too: `pnpm add -D happy-dom`.

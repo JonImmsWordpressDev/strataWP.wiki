@@ -49,7 +49,7 @@ You need:
 
 `stratawp deploy` refuses a `local` environment, so you cannot deploy to it by mistake.
 
-A `.stratawp-deploy.json` in the theme folder **replaces** the global config (`~/.stratawp/deploy-config.json`) for this theme. If you also deploy this theme, put its other environments in the same file.
+Put the `local` environment in the theme's `.stratawp-deploy.json` (the file `deploy:setup` writes when you run it in the theme folder). When that file exists, the older global config (`~/.stratawp/deploy-config.json`) is ignored for this theme, so keep the theme's deploy environments in the same file.
 
 ## Bake, step by step
 

@@ -1,1 +1,1 @@
-StrataWP 3.0.1 · GPL-3.0-or-later · [Repository](https://github.com/JonImmsWordpressDev/strataWP) · [Report a problem](https://github.com/JonImmsWordpressDev/strataWP/issues)
+StrataWP 3.0.2 · GPL-3.0-or-later · [Repository](https://github.com/JonImmsWordpressDev/strataWP) · [Report a problem](https://github.com/JonImmsWordpressDev/strataWP/issues)

@@ -1,6 +1,6 @@
 # CLI Reference
 
-Every `stratawp` command in `@stratawp/cli` 3.0.1, with its flags.
+Every `stratawp` command in `@stratawp/cli` 3.0.2, with its flags.
 
 Run commands from your theme folder, through pnpm:
 
@@ -24,7 +24,7 @@ npx create-stratawp@latest [slug] [options]
 | `--name <name>`        | Theme name (default "My Awesome Theme")                                         |
 | `--slug <slug>`        | Theme slug and folder name (default: from the name)                             |
 | `--description <text>` | Description                                                                     |
-| `--author <name>`      | Author name                                                                     |
+| `--author <name>`      | Author name (default: your `git config user.name`, else `Your Name`)            |
 | `--site-type <type>`   | `standard` or `headless` (default `standard`)                                   |
 | `--template <name>`    | `basic`, `advanced`, `store` or `minimal` (default `basic`)                     |
 | `--css <framework>`    | `vanilla`, `tailwind` or `unocss`, minimal template only (default `unocss`)     |
@@ -100,7 +100,7 @@ npx create-stratawp@latest [slug] [options]
 | Command                                 | What it does                                                                                                                                                                                  |
 | --------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `bundle`                                | Builds the theme and copies only the files WordPress needs into `bundle/<slug>/`. `--zip` also writes `bundle/<slug>.zip`; `-o, --out <dir>` changes the folder; `--no-build` reuses `dist/`. |
-| `deploy:setup`                          | Sets up a deployment environment (asks questions).                                                                                                                                            |
+| `deploy:setup`                          | Sets up a deployment environment (asks questions). In a theme folder it saves to the theme's `.stratawp-deploy.json`, with passwords as `${VAR}` references filled from `.env`. |
 | `deploy:list`                           | Lists the configured environments.                                                                                                                                                            |
 | `deploy:test <environment>`             | Tests the connection.                                                                                                                                                                         |
 | `deploy <environment>`                  | Builds and uploads the theme.                                                                                                                                                                 |

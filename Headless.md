@@ -15,40 +15,11 @@ Choose headless only if you need a JavaScript front end. For most sites, a stand
 
 ## Create a headless site
 
-> **Known issue in 3.0.1:** run through `npx`, the headless option fails with `ENOENT: no such file or directory, open '…/my-theme-frontend/package.json'`. Until a fix is released, use the workaround below.
-
-The command, once fixed:
-
 ```bash
 npx create-stratawp@latest my-theme --site-type headless
 ```
 
-### Workaround: create it from a clone of the repository
-
-1. Clone and build StrataWP:
-
-   ```bash
-   git clone https://github.com/JonImmsWordpressDev/strataWP.git ~/strataWP
-   cd ~/strataWP
-   pnpm install
-   pnpm build
-   ```
-
-2. Go to your projects folder and run the installer from the clone:
-
-   ```bash
-   cd ~/Projects
-   node ~/strataWP/packages/create-stratawp/index.js my-theme --site-type headless
-   ```
-
-   You should see `🌐 Headless frontend:` in the next steps.
-
-3. Bring the theme's StrataWP packages up to the released versions:
-
-   ```bash
-   cd my-theme
-   pnpm add -D @stratawp/vite-plugin@^0.7.0 @stratawp/testing@^0.6.0
-   ```
+You should see `🌐 Headless frontend:` in the next steps. (This needs `create-stratawp` 3.0.2 or later; 3.0.1 could not create the frontend when run through `npx`.)
 
 ## Run it
 

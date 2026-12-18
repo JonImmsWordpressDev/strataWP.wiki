@@ -69,7 +69,7 @@ Pass flags and `--yes` to skip the questions. `--yes` takes the defaults for any
 npx create-stratawp@latest my-theme --yes --name "My Theme" --template basic
 ```
 
-Run `npx create-stratawp@latest --help` for every flag: `--name`, `--slug`, `--description`, `--author`, `--site-type`, `--template`, `--css`, `--skip-install` and `--yes`.
+Run `npx create-stratawp@latest --help` for every flag: `--name`, `--slug`, `--description`, `--author`, `--site-type`, `--template`, `--css`, `--skip-install` and `--yes`. Without `--author`, the theme's author is your `git config user.name`, or `Your Name` if git has none.
 
 ### Which template?
 

@@ -145,12 +145,14 @@ The deploy prints the environment, host and **remote path**, then asks `Ready to
 
 | File                                 | What it holds                                                                                                 |
 | ------------------------------------ | ------------------------------------------------------------------------------------------------------------- |
-| `~/.stratawp/deploy-config.json`     | Environments that `deploy:setup` saves. Shared by every theme on your computer. Written readable by you only. |
-| `.stratawp-deploy.json` in the theme | A per-theme config. When it exists, it **replaces** the global file for that theme.                           |
+| `.stratawp-deploy.json` in the theme | The environments `deploy:setup` saves when you run it in a theme folder. Written readable by you only.         |
+| `~/.stratawp/deploy-config.json`     | The older, global config shared by every theme. Read only when the theme has no `.stratawp-deploy.json`.      |
 | `.env` in the theme                  | Passwords and other values the config references as `${NAME}`                                                 |
 | `~/.stratawp/deployments/`           | What each deploy uploaded, kept per theme folder and server. This is how the next deploy knows what changed.  |
 
-**Working on more than one theme?** The global file is shared, so two themes would both see `production`, with the same remote path. Give each theme its own `.stratawp-deploy.json`, or use a different environment name per theme.
+**Working on more than one theme?** Run `deploy:setup` in each theme folder: each theme gets its own `.stratawp-deploy.json`, so two themes can both have a `production` environment with different servers. The first time it creates a theme's file, `deploy:setup` lists the environments in the old global file and offers to copy the ones you pick.
+
+**Passwords never go in the config file.** `deploy:setup` writes `${STRATAWP_DEPLOY_<ENV>_PASSWORD}` (and `_PASSPHRASE` for an SSH key) into it. Put the real values in the theme's `.env`.
 
 ### What never gets uploaded
 
